@@ -13,7 +13,13 @@ A from-scratch clone of the classic dungeon-crawling game **Rogue** (Michael Toy
 
 - `docs/rogue/design-spec.md` — master design spec: fidelity options (OPEN DECISION), core architecture, platform doctrine.
 - `docs/rogue/core-spec.md` — the portable game core in pseudocode: level generation, actor model, combat, items, save format.
-- `docs/platforms/jupiter-ace.md` — Jupiter Ace platform dossier: constraints, display strategy, RAM budget, tape packaging.
+- `docs/platforms/` — one dossier per platform:
+  - `jupiter-ace.md` (first target)
+  - `trs80-model-1-3.md`
+  - `sinclair-ql.md`
+  - `commodore-pet.md`
+  - `dragon-32.md`
+  - `mattel-aquarius.md`
 
 ## History reference
 
@@ -22,3 +28,4 @@ The original Rogue was developed 1980-1983 at UC Berkeley (Toy/Wichman/Arnold), 
 ## Status
 
 - 2026-11-28: repo created; design-spec, core-spec (pseudocode), and Jupiter Ace dossier committed. Fidelity decision pending.
+- 2026-11-28 (2): dossiers added for TRS-80 Model I/III, Sinclair QL, Commodore PET, Dragon 32, Mattel Aquarius. Platform dossiers now cover six machines; port order still TBD #1.
