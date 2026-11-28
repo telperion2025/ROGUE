@@ -40,10 +40,12 @@ Three documented options; all three are viable on the Jupiter Ace. **This is the
 | Order | Platform | Status | Notes |
 |---|---|---|---|
 | 1 | Jupiter Ace | dossier written | first target; dev on our own emulator, acceptance on real-ROM emulator runs + .tap packaging |
-| 2 | TBD | — | candidates: TRS-80 Model I/III (own emulator exists), BBC Micro Model B (in collection), ZX Spectrum (in collection), C64 (in collection), CP/M via the TRS-80/Z80 assets |
-| — | others | — | chosen after port 1 completes Phase 2 [TBD] |
-
-[TBD #1] Which platform is second. [TBD #2] Whether platform code lives in this repo (monorepo) or per-platform repos under a common docs pointer. [TBD #3] Save-game policy per platform (Rogue's save-quit-delete is part of the original's design; vintage tape ports may replace it with a "graveyard" high-score tape block). [TBD #4] RNG doctrine: the core spec fixes a seeded deterministic PRNG definition so every platform generates identical dungeons from the same seed, making cross-platform verification possible. [TBD #5] Repository layout (see #2). [TBD #6] Colour: core emits attributes; only platforms with colour (BBC/Spectrum/C64) honour them.
+| - | TRS-80 Model I/III | dossier written | most Rogue-native: 64x16 text, own emulator near-complete; Model III recommended |
+| - | Sinclair QL | dossier written | luxury port: 64x32 grid, 128 KB; easiest home of fidelity Option A; blocked on our QL emulator boot fix |
+| - | Commodore PET | dossier written | most historically apt: 8032's 80x25 mirrors Rogue's real 80x24 terminals |
+| - | Dragon 32 | dossier written | PMODE 4 256x192 with software glyphs; 6809 best-in-class asm target |
+| - | Mattel Aquarius | dossier written | 40x24 per-cell colour text; only AY-3-8910 sound chip on the list; 4 KB constraint puzzle |
+| — | others | — | port order across the six dossiered machines is TBD #1; chosen after port 1 completes Phase 2 |
 
 ## 5. Historical reference & lawful sourcing
 
