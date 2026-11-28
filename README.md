@@ -1,0 +1,24 @@
+# ROGUE
+
+A from-scratch clone of the classic dungeon-crawling game **Rogue** (Michael Toy, Glenn Wichman, Ken Arnold, ~1980), recreated across multiple vintage computing platforms.
+
+## Doctrine
+
+- **One portable game core, many platform ports.** The game logic (map generation, monsters, items, turn loop, save files) is defined once as platform-neutral pseudocode in `docs/rogue/core-spec.md`, then implemented natively per platform. No port dictates the core; no core constrains a port beyond what the platform can genuinely do.
+- **First target platform: the Jupiter Ace** (Jupiter Cantab, 1982) — Z80A @ 3.25 MHz, Ace Forth in 8 KB ROM, 32x24 text display with 128 RAM-redefinable glyphs, 64x48 chunky PLOT graphics, cassette at 1500 baud. Dev harness: our own Jupiter Ace emulator (telperion2025/jupiter_ace), which is complete and battle-tested on the Gorillas project.
+- **Pseudocode at this stage.** No game code yet: the repo first holds the design specs, fidelity options, and per-platform dossiers. Implementation begins when the fidelity decision in the design spec is made.
+- **House conventions** (as per the Pre1990 / TRS-80 / Olivetti projects): spec before code, [C]/[S]/[TBD] confidence marks, from-scratch implementations, macOS/Linux dev environments, lawful sourcing of any reference material.
+
+## Layout
+
+- `docs/rogue/design-spec.md` — master design spec: fidelity options (OPEN DECISION), core architecture, platform doctrine.
+- `docs/rogue/core-spec.md` — the portable game core in pseudocode: level generation, actor model, combat, items, save format.
+- `docs/platforms/jupiter-ace.md` — Jupiter Ace platform dossier: constraints, display strategy, RAM budget, tape packaging.
+
+## History reference
+
+The original Rogue was developed 1980-1983 at UC Berkeley (Toy/Wichman/Arnold), distributed with BSD, and later commercialised by Epyx (A.I. Design). Its source lineage (through Rogue 5.x) has been reconstructed and published by the Roguelike Restoration Project and others; it inspired the entire roguelike genre. Reference details are curated in the docs with lawful-source notes.
+
+## Status
+
+- 2026-11-28: repo created; design-spec, core-spec (pseudocode), and Jupiter Ace dossier committed. Fidelity decision pending.
