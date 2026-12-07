@@ -1,32 +1,26 @@
 # ROGUE — Master Design Specification
 
-Date: 2026-11-28
-Status: DRAFT — fidelity decision open, no code yet.
+Date: 2026-11-28; updated 2026-12-07.
+Status: FIDELITY DECIDED (A); first implementation port: CP/M (ROG80).
 Confidence marks: [C] confirmed fact, [S] strong supposition, [TBD] open decision.
 
 ## 1. Purpose
 
 Recreate the classic game Rogue on multiple vintage platforms, one native implementation per platform, from a single portable game-core specification. This repo is the documentation home: specs, dossiers, and decisions live here first; per-platform code may live here later or in sibling repos (TBD #5).
 
-## 2. OPEN DECISION — fidelity level (blocking, decide before any code)
+## 2. Fidelity decision — RESOLVED 2026-12-07: Option A
 
-Three documented options; all three are viable on the Jupiter Ace. **This is the one decision the core-spec pseudocode depth depends on.**
+**Option A (close clone, Rogue 5.x lineage) is chosen.** The core-spec now expands to
+Option A depth: 26-level dungeon (levels 1-26; the Amulet of YENDOR on level 26),
+the a-z monster ladder, the item table (weapons/armour/scrolls/potions/wands/rings/
+amulet/food), identify-and-usage mechanics, and the food clock. Published Rogue 5.x
+sources remain *reference reading only* (section 5): tables and mechanics follow
+documented game behaviour, no third-party source is committed.
 
-### Option A — Close clone (Rogue 5.x lineage)
-- Same feel and content as the BSD/Epyx Rogue: 26-level dungeon (levels 1-20 + 6 "mystery" levels), the monster ladder (k/bat/rattle/acid/cobra/centaur/dragon/troll/griffin/jabberwock/unicorn/wraith/Venus fly-trap/zombie/yeek...), item table (weapons/armour/scrolls/potions/wands/rings/amulets/food), identify-and-usage mechanics, hallucination, aggravation, invisibility, the Amulet of YENDOR as the win object, persistent-but-forgetful monster AI, food clock.
-- Cost: the monster/item tables and their interactions are the real bulk of Rogue. Estimated 8-16 KB of code+tables on an 8-bit target [S]. On the stock Jupiter Ace (1 KB user RAM, code in Forth dictionary) this needs a RAM pack as a first-class target; 16 KB pack recommended.
-- Payoff: it *is* Rogue; cross-platform comparisons are meaningful and testable against documented game behaviour.
-
-### Option B — Rogue-inspired original
-- Rooms-and-corridors map gen, @ hero, descending dungeon, turn-based combat with a compact monster ladder (8-10 monsters), potions/scrolls/gold, permadeath, an Amulet-style win object, but our own names/tables/mechanics.
-- Cost: roughly a third of Option A. Fits the stock 3 KB Ace as an aggressive target [S].
-- Payoff: full creative control, no fidelity bar to fail.
-
-### Option C — Minimal dungeon crawl
-- Map gen + 4-6 monster types + gold + stairs, no items, permadeath. A shakedown-ladder rung rather than the destination.
-- Cost: fits stock Ace comfortably; could be a Phase-0 deliverable of either A or B rather than a separate option [S].
-
-**Recommendation on file (not decided):** B, with C as its Phase 0 and A as a stretch once the core proves out across two platforms. [S]
+The first implementation is **CP/M 2.2** (`ROG80.COM` in telperion2025/cpm_workstation,
+per its ADVENT80/TET80 resident-program pattern), chosen 2026-12-07 ahead of the
+Jupiter Ace for harness convenience (bare-8080 battery + byte-exact Python twin).
+The Ace dossier stands; its port remains on the roadmap.
 
 ## 3. Architecture doctrine
 
@@ -39,16 +33,17 @@ Three documented options; all three are viable on the Jupiter Ace. **This is the
 
 | Order | Platform | Status | Notes |
 |---|---|---|---|
-| 1 | Jupiter Ace | dossier written | first target; dev on our own emulator, acceptance on real-ROM emulator runs + .tap packaging |
+| 1 | **CP/M 2.2** | dossier written; ROG80.COM under way | first implementation (2026-12-07); bare-8080 battery + twin harness already proven in cpm_workstation |
+| 2 | Jupiter Ace | dossier written | first target by original plan; follows the CP/M port |
 | - | TRS-80 Model I/III | dossier written | most Rogue-native: 64x16 text, own emulator near-complete; Model III recommended |
-| - | Sinclair QL | dossier written | luxury port: 64x32 grid, 128 KB; easiest home of fidelity Option A; blocked on our QL emulator boot fix |
+| - | Sinclair QL | dossier written | luxury port: 64x32 grid, 128 KB; blocked on our QL emulator boot fix |
 | - | Commodore PET | dossier written | most historically apt: 8032's 80x25 mirrors Rogue's real 80x24 terminals |
 | - | Dragon 32 | dossier written | PMODE 4 256x192 with software glyphs; 6809 best-in-class asm target |
-| - | Mattel Aquarius | dossier written | 40x24 per-cell colour text; only AY-3-8910 sound chip on the list; 4 KB constraint puzzle |
-| — | others | — | port order across the six dossiered machines is TBD #1; chosen after port 1 completes Phase 2 |
+| - | Mattel Aquarius | dossier written | 40x24 per-cell colour text; 4 KB constraint puzzle |
+| — | others | — | port order across the dossiered machines remains TBD #1 |
 
 ## 5. Historical reference & lawful sourcing
 
 - [C] Rogue originated ~1980 (Toy/Wichman), with Ken Arnold joining for the curses-based BSD versions; commercialised by A.I. Design / Epyx (~1983-1985).
 - [C] The classic free lineage is Rogue 5.3/5.4 (BSD-derived); source reconstructions are published (Roguelike Restoration Project; the 5.4.4 "as-freed" line). We treat published Rogue sources as *reference reading*, same doctrine as ROM listings in the emulation projects: learn laws from them, write our own code, commit no third-party source text to this repo.
-- [TBD #7] Curate a resources/rogue.md with specific lawful URLs (source reconstructions, manual scans, "Rogue: The Adventure Game" docs) before implementation begins.
+- [TBD #7] Curate a resources/rogue.md with specific lawful URLs before implementation begins.
