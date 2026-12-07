@@ -1,6 +1,6 @@
 # Platform dossier — Jupiter Ace (first target)
 
-Status: DRAFT. Dev harness: telperion2025/jupiter_ace emulator (complete, tested via Gorillas).
+Status: IMPLEMENTED — ROGACE, phases 0-5 complete 2026-12-07 (see §7). Dev harness: telperion2025/jupiter_ace emulator.
 Confidence marks: [C] confirmed (from our emulator project), [S] supposition, [TBD] open.
 
 ## 1. Constraints [C]
@@ -48,3 +48,36 @@ Conclusion [S]: Option C fits stock; Option B is tight-but-plausible on stock an
 ## 6. Open items
 
 [TBD] RNG seed entry (input at title vs tape-block header). [TBD] Inventory UI within 32 cols (scrolling list). [TBD] Monster AI budget vs Forth speed — schedule a probe before Phase 2 (cf. Gorillas probe doctrine). [TBD] Whether redefined glyphs can be pre-seeded at tape-build time to avoid runtime glyph churn.
+
+## 7. Implementation outcome (2026-12-07)
+
+ROGACE is live in the telperion2025/jupiter_ace repo (`rog/rogace.asm` +
+`tests/test_rogace.py`). Outcome against this dossier:
+
+- **Language: Z80 machine code, not Forth.** Clean-room, assembled by the
+  emulator project's own SYNTON M1 assembler (tools/asm.py); a bare image
+  at `$4000` on the 16 KB pack that runs ROM-free (direct keyboard-matrix
+  polling and screen-RAM writes). The §3 Forth-speed probe is moot.
+- **Display: as §2 planned** — row 0 message, row 23 status, 30×21
+  playfield inside the 32×24 screen; plain ASCII glyphs only (no
+  redefinition needed): letters for monsters, `@` player, `)` `[` `!`
+  `?` `/` `=` `%` `"` items, `,` gold, `>` stairs, `^` discovered traps.
+  The 32-column law (messages cut at col 32) is a documented deviation.
+- **Scope: full core-spec.** Seeded deterministic PRNG dungeons, 26-monster
+  ladder with depth-scaled spawns, chase AI + steal/drain/randwalk, melee
+  with exp/levels, weapons/armour/potions/scrolls (teleport/sleep)/wands
+  (charges)/rings/food, 8-slot pack + inventory screen with letter
+  selection, hunger (faint/starve), hidden traps (dart/trap door), hp
+  regen 1/4 turns, stairs, depth-26 amulet of Yendor, win/death screens
+  with score.
+- **Documented key deviations (CP/M Rogue keyset → Ace):** hjkl/yubn
+  moves, SPACE or s rest, i inventory, w wield, o wear [CP/M W], f quaff
+  [CP/M q], r read, z zap, p ring, e eat, g descend [CP/M >], a ascend
+  [CP/M <], a..h pack letters, x cancel [CP/M ESC], q quit.
+- **Verification:** a byte-exact Python twin of the PRNG and all game
+  logic drives a 51-test battery that boots the real assembled image on
+  the emulator and compares every rendered frame, cell table and RNG
+  stream, step by step (the phase-4/5 method: scratch-twin seed hunts
+  validate end states, not just survival).
+- **Packaging TBD:** tape capture (.tap/.wav) and score-block save are
+  the remaining §4/§6 items; gameplay is complete.
