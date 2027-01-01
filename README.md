@@ -32,3 +32,7 @@ The original Rogue was developed 1980-1983 at UC Berkeley (Toy/Wichman/Arnold), 
 - 2026-12-06: fidelity decided — Option A (close Rogue 5.x clone). Implementation order: CP/M first, Jupiter Ace second.
 - 2026-12-07: **CP/M platform live** — ROG80.COM in the cpm_workstation repo, feature-complete for the core-spec (phases 0-7 + 3b), battery 51/51.
 - 2026-12-07: **Jupiter Ace platform live** — ROGACE in the jupiter_ace repo (rog/rogace.asm), clean-room Z80 (not Forth), ROM-free bare image at $4000, phases 0-5 complete, battery 51/51 with a byte-exact Python twin on the emulator harness. Feature-complete for the core-spec; see docs/platforms/jupiter-ace.md §7.
+
+## Licence
+
+Copyright (c) 2026 Andrew Christison, under the MIT licence: see [LICENSE](LICENSE).
